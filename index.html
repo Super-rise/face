@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VISAGE · 面部精析 · 专属化妆方案</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Lato:ital,wght@0,200;0,300;0,400;1,200;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf7f5;
+  --bg2:#fef0ee;
+  --surface:#ffffff;
+  --surface2:#fff5f3;
+  --rose:#c4606e;
+  --rose-lt:#e8909a;
+  --rose-dk:#9e3f4c;
+  --rose-pale:#f9e0e3;
+  --rose-glow:rgba(196,96,110,0.12);
+  --mauve:#b5708a;
+  --mauve-lt:#d4a0ba;
+  --gold:#b88a50;
+  --gold-lt:#d4aa72;
+  --ink:#2a1f22;
+  --ink2:#4a3840;
+  --mid:#7a6268;
+  --soft:#a08890;
+  --border:rgba(196,96,110,0.18);
+  --border-h:rgba(196,96,110,0.44);
+  --border-g:rgba(184,138,80,0.22);
+  --shadow:rgba(180,100,120,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Lato',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── AMBIENT BACKGROUND ── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 55% at 10% 5%,rgba(255,220,225,0.55) 0%,transparent 55%),
+    radial-gradient(ellipse 55% 50% at 92% 95%,rgba(240,200,215,0.45) 0%,transparent 55%),
+    radial-gradient(ellipse 45% 40% at 55% 50%,rgba(255,235,238,0.3) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 10%,rgba(255,228,235,0.35) 0%,transparent 50%);
+}
+/* petal scatter decoration */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(circle 1px at 15% 25%,rgba(196,96,110,.15) 0%,transparent 100%),
+    radial-gradient(circle 1.5px at 85% 15%,rgba(196,96,110,.12) 0%,transparent 100%),
+    radial-gradient(circle 1px at 60% 80%,rgba(184,138,80,.1) 0%,transparent 100%),
+    radial-gradient(circle 2px at 30% 70%,rgba(196,96,110,.08) 0%,transparent 100%);
+}
+
+/* ── LOADING ── */
+#loading{
+  position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;z-index:9999;
+  transition:opacity .9s ease;
+}
+#loading.fade-out{opacity:0;pointer-events:none;}
+.load-ring{
+  width:60px;height:60px;border-radius:50%;
+  border:1.5px solid var(--rose-pale);
+  border-top-color:var(--rose);
+  animation:spin 1.8s linear infinite;
+  margin-bottom:28px;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.load-text{
+  font-family:'Playfair Display',serif;font-size:13px;letter-spacing:.3em;
+  color:var(--rose);font-style:italic;opacity:.8;
+}
+.load-bar{width:160px;height:1px;background:rgba(196,96,110,.12);margin-top:20px;overflow:hidden;}
+.load-bar-fill{height:100%;background:linear-gradient(90deg,transparent,var(--rose-lt),transparent);animation:sweep 1.5s ease-in-out infinite;}
+@keyframes sweep{0%{width:0;margin-left:0;}50%{width:100%;margin-left:0;}100%{width:0;margin-left:100%;}}
+
+/* ── SCREENS ── */
+.screen{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:72px 24px 80px;
+  opacity:0;transform:translateY(18px);
+  transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);
+}
+.screen.active{opacity:1;transform:translateY(0);}
+.screen.hidden{display:none;}
+
+/* ── INTRO ── */
+#intro-screen{text-align:center;}
+
+.ornament-line{
+  display:flex;align-items:center;gap:16px;justify-content:center;
+  margin-bottom:36px;
+}
+.ornament-line::before,.ornament-line::after{
+  content:'';width:44px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--rose-lt));
+}
+.ornament-line::after{background:linear-gradient(270deg,transparent,var(--rose-lt));}
+.ornament-text{
+  font-family:'Lato',sans-serif;font-size:9px;letter-spacing:.58em;
+  color:var(--rose);text-transform:uppercase;opacity:.75;font-weight:300;
+}
+
+.main-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(44px,8vw,86px);
+  font-weight:400;letter-spacing:.06em;
+  color:var(--ink);line-height:1.08;
+  margin-bottom:6px;
+}
+.main-title em{font-style:italic;color:var(--rose);}
+.main-subtitle{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(14px,2vw,18px);
+  font-style:italic;color:var(--mid);
+  letter-spacing:.08em;margin-bottom:50px;
+}
+
+.intro-tags{
+  display:flex;flex-wrap:wrap;gap:10px;
+  justify-content:center;max-width:560px;margin-bottom:44px;
+}
+.intro-tag{
+  font-family:'Lato',sans-serif;font-size:9px;font-weight:300;
+  letter-spacing:.32em;text-transform:uppercase;
+  color:var(--mid);border:1px solid var(--border);
+  padding:7px 16px;transition:all .3s ease;background:rgba(255,255,255,.6);
+}
+.intro-tag:hover{color:var(--rose);border-color:var(--border-h);background:var(--rose-pale);}
+
+.intro-desc{
+  max-width:500px;font-size:13.5px;font-weight:300;
+  line-height:2.1;color:var(--mid);
+  letter-spacing:.01em;margin-bottom:48px;
+}
+
+.vert-line{width:1px;height:52px;background:linear-gradient(180deg,transparent,var(--rose-lt),transparent);margin:0 auto 32px;}
+
+.btn-start{
+  font-family:'Lato',sans-serif;font-size:10px;letter-spacing:.5em;
+  text-transform:uppercase;color:#fff;
+  background:linear-gradient(135deg,var(--rose-lt),var(--rose),var(--rose-dk));
+  background-size:200% 100%;
+  border:none;padding:20px 60px;cursor:pointer;
+  transition:all .4s ease;position:relative;overflow:hidden;
+  border-radius:2px;
+}
+.btn-start::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.18),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.btn-start:hover{
+  background-position:100% 0;
+  transform:translateY(-2px);
+  box-shadow:0 14px 40px var(--shadow),0 4px 16px rgba(196,96,110,.2);
+}
+.btn-start:hover::after{opacity:1;}
+
+/* ── QUIZ SCREEN ── */
+#quiz-screen{padding:44px 20px 80px;justify-content:flex-start;}
+
+.quiz-top{
+  width:100%;max-width:720px;
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:26px;
+}
+.quiz-cat{
+  font-family:'Lato',sans-serif;font-size:8.5px;font-weight:300;
+  letter-spacing:.45em;color:var(--rose);text-transform:uppercase;opacity:.9;
+}
+.quiz-num{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:400;color:var(--soft);font-style:italic;
+}
+.quiz-num span{color:var(--rose);}
+
+.progress-wrap{width:100%;max-width:720px;margin-bottom:32px;}
+.progress-track{height:2px;background:rgba(196,96,110,.1);border-radius:2px;}
+.progress-fill{
+  height:100%;border-radius:2px;
+  background:linear-gradient(90deg,var(--rose-pale),var(--rose-lt),var(--rose));
+  transition:width .6s cubic-bezier(.4,0,.2,1);
+  position:relative;
+}
+.progress-fill::after{
+  content:'';position:absolute;right:-4px;top:50%;
+  transform:translateY(-50%);width:8px;height:8px;
+  border-radius:50%;background:var(--rose);
+  box-shadow:0 0 10px rgba(196,96,110,.5);
+}
+
+.q-card{
+  width:100%;max-width:720px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:44px 40px 40px;
+  position:relative;overflow:hidden;
+  box-shadow:0 4px 32px var(--shadow),0 1px 4px rgba(196,96,110,.06);
+  border-radius:4px;
+}
+.q-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--rose-lt),var(--rose),var(--rose-lt),transparent);
+}
+
+.q-num-tag{
+  font-family:'Lato',sans-serif;font-size:8px;letter-spacing:.5em;
+  color:var(--gold);margin-bottom:18px;text-transform:uppercase;opacity:.8;font-weight:300;
+}
+.q-text{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(18px,2.8vw,24px);
+  font-weight:400;line-height:1.75;
+  color:var(--ink);letter-spacing:.015em;margin-bottom:36px;
+}
+.q-hint{
+  font-size:11.5px;font-weight:300;color:var(--soft);
+  letter-spacing:.02em;margin-top:-24px;margin-bottom:28px;
+  font-style:italic;
+}
+
+/* ── OPTIONS ── */
+.opts-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:520px){.opts-grid{grid-template-columns:1fr;}}
+
+.opt{
+  background:var(--surface2);
+  border:1px solid rgba(196,96,110,.13);
+  padding:18px 18px 18px 50px;
+  cursor:pointer;position:relative;
+  text-align:left;
+  transition:all .25s ease;outline:none;
+  border-radius:3px;
+}
+.opt:hover{background:var(--rose-pale);border-color:var(--border-h);}
+.opt-letter{
+  position:absolute;left:18px;top:50%;transform:translateY(-50%);
+  font-family:'Playfair Display',serif;font-size:13px;font-weight:400;
+  color:var(--rose-lt);letter-spacing:.05em;
+  transition:all .25s ease;font-style:italic;
+}
+.opt-text{
+  font-family:'Lato',sans-serif;font-size:13px;font-weight:300;
+  line-height:1.65;color:var(--mid);letter-spacing:.01em;
+  transition:color .25s ease;
+}
+.opt:hover .opt-text{color:var(--ink);}
+.opt.sel{
+  background:var(--rose-pale);
+  border-color:var(--rose);
+}
+.opt.sel .opt-text{color:var(--ink2);}
+.opt.sel .opt-letter{color:var(--rose);}
+.opt.sel::after{
+  content:'';position:absolute;top:0;left:0;bottom:0;
+  width:2px;background:var(--rose);border-radius:3px 0 0 3px;
+}
+
+/* ── SLIDE ANIM ── */
+.q-card.out-l{animation:outL .26s ease forwards;}
+.q-card.out-r{animation:outR .26s ease forwards;}
+.q-card.in-r{animation:inR .3s ease forwards;}
+.q-card.in-l{animation:inL .3s ease forwards;}
+@keyframes outL{to{opacity:0;transform:translateX(-36px);}}
+@keyframes outR{to{opacity:0;transform:translateX(36px);}}
+@keyframes inR{from{opacity:0;transform:translateX(36px);}to{opacity:1;transform:none;}}
+@keyframes inL{from{opacity:0;transform:translateX(-36px);}to{opacity:1;transform:none;}}
+
+/* ── NAV BUTTONS ── */
+.quiz-nav{
+  width:100%;max-width:720px;
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:20px;
+}
+.btn-nav{
+  font-family:'Lato',sans-serif;font-size:9px;letter-spacing:.4em;
+  text-transform:uppercase;background:rgba(255,255,255,.7);
+  border:1px solid var(--border);
+  color:var(--mid);padding:13px 28px;
+  cursor:pointer;transition:all .3s ease;border-radius:2px;
+}
+.btn-nav:hover{border-color:var(--border-h);color:var(--rose);background:#fff;}
+.btn-nav:disabled{opacity:.25;pointer-events:none;}
+.btn-nav.primary{
+  border-color:var(--rose);color:#fff;background:var(--rose);
+}
+.btn-nav.primary:hover{
+  background:var(--rose-dk);
+  box-shadow:0 6px 20px rgba(196,96,110,.25);
+}
+
+/* ── UNANSWERED MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(42,31,34,.5);
+  backdrop-filter:blur(6px);z-index:500;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-box{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:6px;
+  padding:40px;max-width:440px;width:90%;position:relative;
+  box-shadow:0 20px 60px rgba(196,96,110,.15);
+}
+.modal-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--rose-lt),var(--rose),transparent);
+  border-radius:6px 6px 0 0;
+}
+.modal-title{
+  font-family:'Playfair Display',serif;font-size:22px;
+  color:var(--ink);margin-bottom:8px;letter-spacing:.03em;
+}
+.modal-sub{
+  font-size:12px;font-weight:300;color:var(--mid);
+  margin-bottom:24px;letter-spacing:.02em;
+}
+.modal-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+.unanswered-btn{
+  font-family:'Lato',sans-serif;font-size:9px;letter-spacing:.3em;
+  background:var(--rose-pale);border:1px solid var(--border);
+  color:var(--rose);padding:9px 16px;cursor:pointer;
+  transition:all .25s;border-radius:2px;
+}
+.unanswered-btn:hover{background:var(--rose);color:#fff;border-color:var(--rose);}
+.modal-close{
+  font-family:'Lato',sans-serif;font-size:9px;letter-spacing:.35em;
+  background:none;border:1px solid rgba(196,96,110,.2);
+  color:var(--mid);padding:11px 24px;cursor:pointer;
+  transition:all .25s;border-radius:2px;
+}
+.modal-close:hover{border-color:var(--border-h);color:var(--rose);}
+
+/* ── CALC SCREEN ── */
+#calc-screen{text-align:center;}
+.calc-ring{
+  width:88px;height:88px;border-radius:50%;
+  border:1.5px solid var(--rose-pale);
+  border-top-color:var(--rose);
+  border-right-color:var(--mauve-lt);
+  animation:spin 2s linear infinite;
+  margin:0 auto 36px;
+}
+.calc-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(24px,4vw,38px);
+  font-weight:400;letter-spacing:.06em;
+  color:var(--ink);margin-bottom:12px;
+}
+.calc-text{
+  font-size:11px;font-weight:300;letter-spacing:.3em;
+  color:var(--soft);transition:opacity .3s;
+  text-transform:uppercase;
+}
+
+/* ── RESULT SCREEN ── */
+#result-screen{
+  justify-content:flex-start;
+  padding:72px 20px 100px;
+}
+
+.result-top{
+  text-align:center;margin-bottom:52px;
+  width:100%;max-width:880px;
+}
+.result-tag{
+  font-family:'Lato',sans-serif;font-size:9px;font-weight:300;letter-spacing:.58em;
+  color:var(--rose);text-transform:uppercase;opacity:.85;
+  margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:12px;
+}
+.result-tag::before,.result-tag::after{
+  content:'';width:36px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--rose-lt));
+}
+.result-tag::after{background:linear-gradient(270deg,transparent,var(--rose-lt));}
+
+.result-name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(34px,5.5vw,64px);
+  font-weight:400;letter-spacing:.06em;
+  color:var(--ink);line-height:1.12;margin-bottom:8px;
+}
+.result-name em{font-style:italic;color:var(--rose);}
+.result-en{
+  font-family:'Lato',sans-serif;font-size:10px;font-weight:200;
+  letter-spacing:.45em;color:var(--soft);text-transform:uppercase;
+  margin-bottom:28px;
+}
+.result-divider{
+  width:1px;height:40px;
+  background:linear-gradient(180deg,transparent,var(--rose-lt),transparent);
+  margin:0 auto 28px;
+}
+.result-summary{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(15px,2vw,17px);
+  font-style:italic;color:var(--mid);
+  line-height:1.9;max-width:580px;margin:0 auto;letter-spacing:.01em;
+}
+
+/* ── RESULT SECTIONS ── */
+.result-sections{
+  width:100%;max-width:880px;
+  display:flex;flex-direction:column;gap:18px;
+}
+
+.r-section{
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:36px 32px;
+  position:relative;overflow:hidden;
+  transition:border-color .3s,box-shadow .3s;
+  border-radius:4px;
+  box-shadow:0 2px 16px rgba(196,96,110,.06);
+}
+.r-section::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--rose-pale),var(--rose-lt),transparent);
+}
+.r-section:hover{
+  border-color:rgba(196,96,110,.3);
+  box-shadow:0 6px 28px rgba(196,96,110,.1);
+}
+
+.sec-eyebrow{
+  font-family:'Lato',sans-serif;font-size:8px;letter-spacing:.5em;font-weight:300;
+  color:var(--gold);text-transform:uppercase;margin-bottom:12px;opacity:.9;
+}
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(21px,3vw,28px);
+  font-weight:400;color:var(--ink);
+  letter-spacing:.03em;margin-bottom:6px;
+}
+.sec-sub{
+  font-size:10px;font-weight:300;color:var(--soft);
+  letter-spacing:.22em;text-transform:uppercase;margin-bottom:16px;
+}
+.sec-desc{
+  font-size:14px;font-weight:300;line-height:2;
+  color:var(--mid);letter-spacing:.01em;margin-bottom:20px;
+}
+
+.tips-label{
+  font-family:'Lato',sans-serif;font-size:8px;letter-spacing:.45em;font-weight:300;
+  color:var(--rose);text-transform:uppercase;opacity:.85;
+  margin-bottom:12px;margin-top:20px;
+  display:flex;align-items:center;gap:10px;
+}
+.tips-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(196,96,110,.2),transparent);}
+.tips-list{
+  list-style:none;display:flex;flex-direction:column;gap:10px;
+}
+.tips-list li{
+  font-size:13px;font-weight:300;line-height:1.75;
+  color:var(--mid);padding-left:18px;position:relative;letter-spacing:.01em;
+}
+.tips-list li::before{
+  content:'✦';position:absolute;left:0;
+  color:var(--rose-lt);font-size:8px;top:4px;
+}
+.tips-list li strong{
+  color:var(--rose-dk);font-weight:400;
+}
+
+/* ── 2 COL GRID ── */
+.two-col{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:18px;width:100%;max-width:880px;
+}
+@media(max-width:620px){.two-col{grid-template-columns:1fr;}}
+.three-col{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:14px;width:100%;max-width:880px;
+}
+@media(max-width:720px){.three-col{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.three-col{grid-template-columns:1fr;}}
+
+/* ── FEATURE CARDS ── */
+.feat-card{
+  background:var(--surface);border:1px solid var(--border);
+  padding:24px 22px;position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+  border-radius:4px;
+  box-shadow:0 2px 12px rgba(196,96,110,.05);
+}
+.feat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--rose-lt),transparent);
+}
+.feat-card:hover{
+  border-color:rgba(196,96,110,.3);
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(196,96,110,.1);
+}
+.feat-cat{
+  font-family:'Lato',sans-serif;font-size:7.5px;letter-spacing:.45em;font-weight:300;
+  color:var(--gold);text-transform:uppercase;opacity:.85;margin-bottom:10px;
+}
+.feat-title{
+  font-family:'Playfair Display',serif;font-size:19px;
+  font-weight:400;color:var(--ink);letter-spacing:.03em;margin-bottom:12px;
+}
+.feat-tips{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.feat-tips li{
+  font-size:12px;font-weight:300;line-height:1.7;
+  color:var(--mid);padding-left:14px;position:relative;
+}
+.feat-tips li::before{
+  content:'·';position:absolute;left:2px;color:var(--rose);font-size:16px;line-height:1;top:0;
+}
+
+/* ── COLOR PALETTE ── */
+.palette-row{
+  display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;
+}
+.palette-chip{
+  display:flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:300;color:var(--mid);
+  letter-spacing:.02em;
+}
+.palette-dot{
+  width:18px;height:18px;border-radius:50%;
+  box-shadow:0 2px 6px rgba(0,0,0,.1);
+  flex-shrink:0;
+}
+
+/* ── PRODUCT RECOMMENDATION ── */
+.prod-section{
+  width:100%;max-width:880px;
+  background:var(--surface);border:1px solid var(--border);
+  padding:36px 32px;position:relative;border-radius:4px;
+  box-shadow:0 2px 16px rgba(196,96,110,.06);
+}
+.prod-section::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold-lt),var(--gold),transparent);
+  border-radius:4px 4px 0 0;
+}
+.prod-title{
+  font-family:'Playfair Display',serif;
+  font-size:24px;font-weight:400;color:var(--ink);
+  letter-spacing:.05em;margin-bottom:24px;text-align:center;
+}
+.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:560px){.prod-grid{grid-template-columns:1fr;}}
+.prod-item{
+  background:var(--surface2);padding:20px;
+  border:1px solid rgba(196,96,110,.12);border-radius:3px;
+}
+.prod-cat{
+  font-family:'Lato',sans-serif;font-size:7.5px;letter-spacing:.4em;font-weight:300;
+  color:var(--rose);text-transform:uppercase;opacity:.8;margin-bottom:6px;
+}
+.prod-name{
+  font-family:'Playfair Display',serif;font-size:17px;
+  font-weight:400;color:var(--ink);letter-spacing:.02em;margin-bottom:8px;
+}
+.prod-text{
+  font-size:12px;font-weight:300;color:var(--mid);
+  line-height:1.7;letter-spacing:.01em;
+}
+
+/* ── RESTART ── */
+.btn-restart{
+  font-family:'Lato',sans-serif;font-size:9px;letter-spacing:.45em;font-weight:300;
+  text-transform:uppercase;background:rgba(255,255,255,.8);
+  border:1px solid var(--border);
+  color:var(--mid);padding:15px 36px;
+  cursor:pointer;transition:all .3s;margin-top:12px;border-radius:2px;
+}
+.btn-restart:hover{border-color:var(--rose);color:var(--rose);background:#fff;}
+
+@media(max-width:600px){
+  .q-card{padding:30px 20px 26px;}
+  .r-section{padding:26px 18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="load-ring"></div>
+  <div class="load-text">Visage · 面部精析</div>
+  <div class="load-bar"><div class="load-bar-fill"></div></div>
+</div>
+
+<!-- INTRO -->
+<div id="intro-screen" class="screen hidden">
+  <div class="ornament-line"><span class="ornament-text">Visage · Face Analysis</span></div>
+  <h1 class="main-title">你的<em>面部密码</em><br>专属彩妆方案</h1>
+  <p class="main-subtitle">Read Your Face · Decode Your Beauty</p>
+  <div class="intro-tags">
+    <div class="intro-tag">脸型轮廓分析</div>
+    <div class="intro-tag">肤色底调诊断</div>
+    <div class="intro-tag">五官精准解析</div>
+    <div class="intro-tag">专属妆容定制</div>
+    <div class="intro-tag">色系精准匹配</div>
+  </div>
+  <p class="intro-desc">
+    基于专业彩妆师的面部分析方法论，通过科学的脸型诊断、肤色底调判断与五官特征分析，为你生成一份量身定制的彩妆方案。全程约 3 分钟。
+  </p>
+  <div class="vert-line"></div>
+  <button class="btn-start" onclick="startQuiz()">开始测试</button>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz-screen" class="screen hidden">
+  <div class="quiz-top">
+    <div class="quiz-cat" id="q-cat">—</div>
+    <div class="quiz-num"><span id="q-cur">1</span> / <span id="q-total">20</span></div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progress-bar" style="width:0%"></div></div>
+  </div>
+  <div class="q-card" id="q-card">
+    <div class="q-num-tag" id="q-num-tag">Question 01</div>
+    <div class="q-text" id="q-text">题目</div>
+    <div class="q-hint" id="q-hint" style="display:none;"></div>
+    <div class="opts-grid" id="opts-grid"></div>
+  </div>
+  <div class="quiz-nav">
+    <button class="btn-nav" id="btn-prev" onclick="goTo(current-1)" disabled>← 上一题</button>
+    <button class="btn-nav primary" id="btn-next" onclick="nextOrSubmit()">下一题 →</button>
+  </div>
+</div>
+
+<!-- CALC -->
+<div id="calc-screen" class="screen hidden">
+  <div class="calc-ring"></div>
+  <div class="calc-title">正在解析你的面部信息</div>
+  <div class="calc-text" id="calc-text">读取面部特征数据…</div>
+</div>
+
+<!-- RESULT -->
+<div id="result-screen" class="screen hidden">
+  <div class="result-top">
+    <div class="result-tag">Your Personalized Beauty Report</div>
+    <div class="result-name" id="r-name">—</div>
+    <div class="result-en" id="r-en">—</div>
+    <div class="result-divider"></div>
+    <p class="result-summary" id="r-summary">—</p>
+  </div>
+
+  <div class="result-sections" id="r-main-sections">
+    <!-- dynamically filled -->
+  </div>
+
+  <div class="two-col" id="r-two-col" style="margin-top:20px;">
+    <!-- dynamically filled -->
+  </div>
+
+  <div class="three-col" id="r-feat-grid" style="margin-top:20px;">
+    <!-- dynamically filled -->
+  </div>
+
+  <div class="prod-section" id="r-products" style="margin-top:20px;">
+    <!-- dynamically filled -->
+  </div>
+
+  <button class="btn-restart" onclick="restartQuiz()" style="margin-top:48px;">重新测试</button>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <div class="modal-title">还有题目未完成</div>
+    <div class="modal-sub" id="modal-subtitle">请补充以下题目后再提交，点击可直接跳转</div>
+    <div class="modal-grid" id="modal-grid"></div>
+    <button class="modal-close" onclick="closeModal()">继续作答</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════
+//   QUESTIONS
+// ══════════════════════════════
+const QUESTIONS = [
+  // ─── FACE SHAPE 脸型 ───
+  {cat:'FACE SHAPE · 脸型诊断',
+   text:'对着镜子，用手指轻描额头最宽处与颧骨最宽处，哪里更宽？',
+   hint:'自然放松，不需要特别表情',
+   dim:'face',opts:[
+    {t:'额头和颧骨宽度差不多',v:'oval'},
+    {t:'颧骨明显比额头宽',v:'diamond'},
+    {t:'额头比颧骨稍宽',v:'heart'},
+    {t:'三者宽度都很接近，差距很小',v:'square'}
+  ]},
+  {cat:'FACE SHAPE · 脸型诊断',
+   text:'观察你的下颌轮廓，从耳垂到下巴的线条是？',
+   hint:'可以用双手框住下颌感受轮廓',
+   dim:'face',opts:[
+    {t:'流畅的弧线，自然过渡到尖下巴',v:'oval'},
+    {t:'有明显转角，下颌角突出',v:'square'},
+    {t:'圆润饱满，几乎没有棱角',v:'round'},
+    {t:'收窄得很明显，形成尖细的下巴',v:'heart'}
+  ]},
+  {cat:'FACE SHAPE · 脸型诊断',
+   text:'将脸的宽度与长度相比（从发际线到下巴）：',
+   dim:'face',opts:[
+    {t:'长度比宽度长约1/3，比例匀称',v:'oval'},
+    {t:'长宽接近，近似正圆感',v:'round'},
+    {t:'长度明显大于宽度，脸型修长',v:'oblong'},
+    {t:'宽度与长度相差不大，较方正',v:'square'}
+  ]},
+
+  // ─── UNDERTONE 肤色底调 ───
+  {cat:'SKIN TONE · 肤色底调',
+   text:'自然光下，观察手腕内侧浅表血管颜色（需要充足自然光）：',
+   hint:'这是判断底调最准确的方法之一',
+   dim:'undertone',opts:[
+    {t:'血管明显偏蓝色或紫蓝色',v:'cool'},
+    {t:'血管明显偏绿色',v:'warm'},
+    {t:'蓝绿都有，或颜色不明显',v:'neutral'},
+    {t:'偏橄榄绿或深绿色调',v:'warm'}
+  ]},
+  {cat:'SKIN TONE · 肤色底调',
+   text:'将纯白色纸贴近面部（自然光，素颜），你的皮肤相比白纸：',
+   hint:'避免在荧光灯下测试',
+   dim:'undertone',opts:[
+    {t:'皮肤偏黄色或金色调',v:'warm'},
+    {t:'皮肤偏粉色、玫瑰或浅红调',v:'cool'},
+    {t:'皮肤偏橄榄色或棕黄色',v:'warm'},
+    {t:'颜色较中性，很难判断偏暖或偏冷',v:'neutral'}
+  ]},
+  {cat:'SKIN TONE · 肤色底调',
+   text:'金色与银色首饰，哪个戴上后面色更健康好看？',
+   dim:'undertone',opts:[
+    {t:'黄金或玫瑰金明显更提亮',v:'warm'},
+    {t:'银色或白金明显更显白嫩',v:'cool'},
+    {t:'两者都好看，差距不大',v:'neutral'},
+    {t:'不常戴首饰，没有感觉',v:'neutral'}
+  ]},
+  {cat:'SKIN TONE · 肤色底调',
+   text:'你的整体肤色深浅最接近（帮助精准选粉底号）：',
+   dim:'depth',opts:[
+    {t:'极浅：瓷白、象牙白',v:'fair'},
+    {t:'浅：有轻微肤色但偏白',v:'light'},
+    {t:'中等：不太白也不太深',v:'medium'},
+    {t:'深：小麦色、金棕或深棕',v:'deep'}
+  ]},
+
+  // ─── SKIN TYPE 肤质 ───
+  {cat:'SKIN TYPE · 肌肤类型',
+   text:'早晨起床后，什么都不涂，静置10分钟后皮肤感觉：',
+   dim:'skin',opts:[
+    {t:'紧绷、偶有脱皮或粗糙感',v:'dry'},
+    {t:'全脸都出油，有明显油光',v:'oily'},
+    {t:'T区出油，两颊偏干或正常',v:'combination'},
+    {t:'舒适平衡，无油无干',v:'normal'}
+  ]},
+  {cat:'SKIN TYPE · 肌肤类型',
+   text:'下午三四点，不补妆的情况下底妆/皮肤状态：',
+   dim:'skin',opts:[
+    {t:'粉底浮粉、出现细纹感，皮肤干燥',v:'dry'},
+    {t:'全脸油光，妆已脱落',v:'oily'},
+    {t:'T区脱妆，两颊还能维持',v:'combination'},
+    {t:'整体稳定，基本维持早上状态',v:'normal'}
+  ]},
+
+  // ─── EYE SHAPE 眼形 ───
+  {cat:'FEATURE · 眼形分析',
+   text:'正视镜子，你的眼睛内外眼角高低关系：',
+   dim:'eye',opts:[
+    {t:'内外眼角基本水平，眼形均衡',v:'almond'},
+    {t:'外眼角比内眼角高，眼尾上扬',v:'upturned'},
+    {t:'外眼角比内眼角低，眼尾下垂',v:'downturned'},
+    {t:'眼睛圆润饱满，眼白露出多',v:'round'}
+  ]},
+  {cat:'FEATURE · 眼皮状态',
+   text:'睁眼时，你的上眼皮褶皱（双眼皮线）状态：',
+   dim:'lid',opts:[
+    {t:'双眼皮清晰可见，褶皱明显',v:'double'},
+    {t:'内双：睁眼后褶皱被遮住，看起来像单眼皮',v:'inner'},
+    {t:'单眼皮，没有褶皱',v:'single'},
+    {t:'眼皮松弛下垂，褶皱被盖住部分',v:'hooded'}
+  ]},
+
+  // ─── LIPS 唇形 ───
+  {cat:'FEATURE · 唇形分析',
+   text:'你的上唇唇峰（M形弧度）特征：',
+   dim:'lip',opts:[
+    {t:'唇峰明显，M形立体清晰',v:'heart'},
+    {t:'上下唇都丰满圆润，比例大',v:'full'},
+    {t:'嘴巴偏宽，唇线较平直',v:'wide'},
+    {t:'嘴唇纤薄，唇线精致',v:'thin'}
+  ]},
+
+  // ─── BROWS 眉形 ───
+  {cat:'FEATURE · 眉形分析',
+   text:'不刻意修整的自然眉形弧度：',
+   dim:'brow',opts:[
+    {t:'几乎平直，弧度极小',v:'straight'},
+    {t:'有明显弧度，眉峰自然显现',v:'arched'},
+    {t:'眉毛稀疏，颜色淡，形状不明显',v:'sparse'},
+    {t:'天生浓密，眉形厚实有力',v:'thick'}
+  ]},
+
+  // ─── NOSE 鼻子 ───
+  {cat:'FEATURE · 鼻形分析',
+   text:'你的鼻梁侧面轮廓：',
+   dim:'nose',opts:[
+    {t:'鼻梁高挺，有明显山根',v:'high'},
+    {t:'鼻梁较平，山根不明显',v:'flat'},
+    {t:'鼻翼较宽，鼻头偏大',v:'wide'},
+    {t:'整体适中，不突出也不平',v:'medium'}
+  ]},
+
+  // ─── STYLE 妆容风格 ───
+  {cat:'MAKEUP STYLE · 妆容取向',
+   text:'你日常最常出现的场合，最需要的妆容是：',
+   dim:'style',opts:[
+    {t:'职场/商务，偏向干净专业',v:'minimal'},
+    {t:'日常外出、休闲、朋友聚会',v:'natural'},
+    {t:'约会、重要晚宴、纪念日',v:'romantic'},
+    {t:'拍照、创意活动、个性表达',v:'editorial'}
+  ]},
+  {cat:'MAKEUP STYLE · 妆容取向',
+   text:'你最喜欢的彩妆重点，或最想强调的部位：',
+   dim:'style',opts:[
+    {t:'底妆——皮肤质感最重要',v:'minimal'},
+    {t:'眼妆——眼影眼线睫毛全套',v:'editorial'},
+    {t:'唇妆——一支唇膏就能出门',v:'romantic'},
+    {t:'轮廓——高光阴影打造立体感',v:'natural'}
+  ]},
+  {cat:'MAKEUP STYLE · 妆容取向',
+   text:'以下哪个你最想改进、最希望获得专业建议：',
+   dim:'focus',opts:[
+    {t:'脸型修容与高光打法',v:'face'},
+    {t:'眼妆：眼影晕染与眼线技巧',v:'eyes'},
+    {t:'找到最适合肤色的色系',v:'skin'},
+    {t:'建立统一的整体妆容风格',v:'style'}
+  ]}
+];
+
+// ══════════════════════════════
+//  DATA
+// ══════════════════════════════
+
+const FACE_DATA = {
+  oval:{
+    name:'椭圆形脸',en:'Oval Face',tag:'黄金比例',
+    desc:'颧骨略宽于额头，脸型上窄下窄中间略宽，轮廓线条流畅自然。椭圆脸被彩妆师公认为最均衡的脸型，几乎兼容所有妆容技法，无需刻意修容即可展示最佳比例。',
+    tips:[
+      '底妆：全脸均匀涂抹，无需刻意修容',
+      '高光：颧骨最高点、鼻梁、额头中央、唇峰C区',
+      '腮红：斜向上扫至太阳穴，增加立体感',
+      '眉形：几乎所有眉形都适合，自然弓眉最经典',
+      '唇妆：可大胆尝试各种唇形和颜色'
+    ]
+  },
+  round:{
+    name:'圆形脸',en:'Round Face',tag:'圆润可爱',
+    desc:'脸宽与脸长接近，线条柔和圆润，苹果肌饱满。妆容重点在于通过修容在视觉上拉长脸部比例，制造纵向延伸感。',
+    tips:[
+      '修容：颧骨两侧沿发际线向上晕染深色，收窄两颊',
+      '高光：额头中央竖向、鼻梁纵向打高光，拉长脸型',
+      '腮红：斜向上扫，绝对避免横向平扫（会显宽）',
+      '眉形：平眉会加宽，建议有轻微眉峰的弓眉',
+      '唇妆：偏深色唇妆，避免涂得过宽超出唇线'
+    ]
+  },
+  square:{
+    name:'方形脸',en:'Square Face',tag:'英气立体',
+    desc:'额头、颧骨、下颌宽度接近，下颌角棱角分明，整体轮廓刚硬有力量感。妆容重点在于软化边角、强调颧骨弧度，增加柔和感。',
+    tips:[
+      '修容：下颌角处重点晕染深色阴影，软化棱角',
+      '高光：集中在颧骨弧顶，不建议下颌角处打高光',
+      '腮红：在苹果肌处打圆形腮红，增加柔和圆润感',
+      '眉形：柔和弧形眉或微弓眉，避免平直眉加重方感',
+      '修容整体：深色集中在四角，中央保持明亮'
+    ]
+  },
+  heart:{
+    name:'心形脸',en:'Heart Face',tag:'精致浪漫',
+    desc:'额头宽阔，向下渐收至尖细的下巴，整体呈倒三角轮廓。妆容重点在于平衡上宽下窄的视觉差，让下庭更有存在感。',
+    tips:[
+      '修容：额头两侧发际线处轻扫修容，视觉收窄额头',
+      '腮红：画在颧骨偏低处，增加下庭宽度感',
+      '高光：在下巴中央轻点，让尖下巴更柔和圆润',
+      '眉形：柔和弧度，避免高挑眉峰让额头更显宽',
+      '唇妆：饱满色彩填充唇部，增强下庭重量感'
+    ]
+  },
+  diamond:{
+    name:'菱形脸',en:'Diamond Face',tag:'高颧霸气',
+    desc:'颧骨是全脸最宽处，额头和下颌都相对收窄，立体感极强。妆容重点在于平衡颧骨宽度，同时补足额头和下颌的存在感。',
+    tips:[
+      '高光：颧骨处轻放或不用，避免进一步加宽颧骨',
+      '修容：颧骨下方轻轻收阴影，降低颧骨视觉高度',
+      '腮红：涂在苹果肌圆润区域，增加柔和感',
+      '额头：轻扫高光提亮额头，让上庭更有存在感',
+      '唇色：饱满深色唇妆让下庭与颧骨形成平衡'
+    ]
+  },
+  oblong:{
+    name:'长形脸',en:'Oblong Face',tag:'优雅纵深',
+    desc:'脸部长度明显大于宽度，五官纵向排布，整体清秀修长。妆容重点在于增加横向宽度感，减少纵向视觉延伸。',
+    tips:[
+      '修容：沿发际线横向扫深色，视觉降低额头高度',
+      '腮红：横向平扫至颧骨，增加横向宽度感',
+      '高光：避免鼻梁纵向高光，改为颧骨横向提亮',
+      '眉形：平直眉或微平眉，避免高挑眉峰加长脸型',
+      '刘海：留刘海配合妆容，从视觉上缩短脸长'
+    ]
+  }
+};
+
+const UNDERTONE_DATA = {
+  warm:{
+    name:'暖色调肌底',en:'Warm Undertone',tag:'金黄暖肌',
+    desc:'肌底呈现暖黄或金色调，日晒后容易晒成金棕色。这类肌肤与暖调色系天然共鸣，金属质感、大地色系都能令气色更加饱满健康。',
+    foundation:'粉底推荐：Y系、W系、Golden、Warm Ivory、Beige、Sand等暖调号',
+    lip:'唇色推荐：橘调红、砖红、珊瑚橘、裸棕、奶茶色、豆沙暖调',
+    eye:'眼影推荐：大地棕、金铜色、橄榄绿、暖橙、蜂蜜色',
+    blush:'腮红推荐：桃色、珊瑚橘、暖杏色、砖橘',
+    avoid:'需要规避：冷调玫红粉底、纯正蓝粉、银色调底妆会使气色发灰',
+    palette:['#C9815A','#D4A76A','#B87040','#E8C090','#8B5E3C']
+  },
+  cool:{
+    name:'冷色调肌底',en:'Cool Undertone',tag:'玫瑰冷肌',
+    desc:'肌底呈现粉色、玫瑰或淡紫色调，日晒后容易泛红。冷调色系能令这类肤色更加清透明亮，银色首饰比金色更相称。',
+    foundation:'粉底推荐：N系、C系、Porcelain、Rose Ivory、Pink Beige等冷调号',
+    lip:'唇色推荐：玫红、浆果色、冷调正红、裸粉、莓果色',
+    eye:'眼影推荐：灰棕、紫灰、玫瑰色、银色、烟紫',
+    blush:'腮红推荐：玫瑰粉、冷调粉、丁香紫、莓果粉',
+    avoid:'需要规避：橘调粉底、强黄调底妆、橙红色唇妆会使皮肤看起来暗黄',
+    palette:['#C9829A','#B06070','#D4A0B0','#8A5060','#E8C0CC']
+  },
+  neutral:{
+    name:'中性底调',en:'Neutral Undertone',tag:'百搭中性肌',
+    desc:'肌底兼具暖冷特质，金银首饰均适合，是选色自由度最高的底调类型。这类肤色对各种色系包容性极强。',
+    foundation:'粉底推荐：N系、Neutral、Buff、Natural等中性系号',
+    lip:'唇色推荐：各类色系均适合，建议以裸色为基础向各方向延伸',
+    eye:'眼影推荐：暖棕与冷灰均可自由搭配',
+    blush:'腮红推荐：桃粉与玫瑰粉均适合',
+    avoid:'选色自由度极高，参考整体穿搭色调来决定当日妆容即可',
+    palette:['#C4A07A','#B09070','#D4C0A8','#906050','#E0D0B8']
+  }
+};
+
+const SKIN_DATA = {
+  dry:{
+    name:'干性肌肤',en:'Dry Skin',tag:'保湿优先',
+    foundation:'推荐：保湿液态粉底、精华粉底、水润气垫粉底',
+    finish:'妆感方向：光泽感（Dewy / Luminous），避免哑光底妆',
+    primer:'底妆前乳：选用保湿型，避免控油型前乳',
+    setting:'定妆：轻扫少量透明散粉或完全不用，避免大量定妆粉',
+    tips:[
+      '底妆前充分保湿，保湿精华+乳霜再上妆，妆容更服帖',
+      '避免粉质感重的遮瑕，改用水润遮瑕膏轻拍',
+      '定妆建议使用保湿喷雾代替散粉，延长妆容同时保湿',
+      '腮红优先选择液态或膏状，比粉质腮红更自然贴合',
+      '唇妆前用唇部磨砂膏去角质，配合唇油提亮'
+    ]
+  },
+  oily:{
+    name:'油性肌肤',en:'Oily Skin',tag:'控油持妆',
+    foundation:'推荐：控油哑光粉底、持妆气垫、粉底棒',
+    finish:'妆感方向：哑光（Matte）或柔焦（Satin），避免强光泽感底妆',
+    primer:'底妆前乳：控油型前乳打底，延长持妆时间',
+    setting:'定妆：大量定妆散粉，T区重点定妆，备用定妆喷雾补妆',
+    tips:[
+      '底妆前使用控油妆前乳，延长持妆1-2小时',
+      '粉底用量宁少勿多，轻薄多层叠加',
+      '出门前T区及眼下定妆散粉要足量',
+      '随身备吸油纸+定妆喷雾，补妆效率更高',
+      '底妆用海绵按压而非刷涂，减少浮粉'
+    ]
+  },
+  combination:{
+    name:'混合性肌肤',en:'Combination Skin',tag:'分区护理',
+    foundation:'推荐：轻薄液态粉底、水润哑光粉底（两者间的平衡）',
+    finish:'妆感方向：自然哑光（Natural Matte），避免过度光泽或过度哑光',
+    primer:'底妆前乳：T区用控油型，两颊用保湿型，分区处理',
+    setting:'定妆：T区重点定妆，两颊轻扫或不用',
+    tips:[
+      '分区打底，T区少量多次叠加，两颊保湿优先',
+      '遮瑕膏重点在T区黑头暗沉处，两颊用保湿遮瑕',
+      'T区哑光，苹果肌处轻点液态高光即可',
+      '腮红选择持久粉质腮红，T区不刷腮红',
+      '可备两支口红：一支日常自然，一支补妆用'
+    ]
+  },
+  normal:{
+    name:'中性肌肤',en:'Normal Skin',tag:'状态均衡',
+    foundation:'推荐：各类粉底均适合，根据妆感需求自由选择',
+    finish:'妆感方向：自然光泽或缎面感，自由发挥',
+    primer:'底妆前乳：根据妆容风格选择，光泽感或哑光均可',
+    setting:'定妆：薄层散粉或定妆喷雾，维持最佳妆感',
+    tips:[
+      '你的肤质是彩妆师最羡慕的底妆基础，充分利用这个优势',
+      '可以尝试各种质地的底妆，找出最喜欢的妆感',
+      '日常轻薄底妆，重要场合可升级全妆',
+      '护肤做好，底妆更省心，减少底妆用量'
+    ]
+  }
+};
+
+const STYLE_DATA = {
+  minimal:{
+    name:'极简净透妆',en:'Minimal Clean',tag:'Less is More',
+    desc:'你追求皮肤本质的美，底妆质感是妆容的主角。极简妆容不等于懒惰，而是精确到每一步都有意义。',
+    core:['透明感高保湿底妆','遮瑕膏（点涂式）','睫毛夹+透明睫毛膏','哑光裸色口红','淡腮红（膏状更自然）'],
+    steps:['护肤：保湿精华+薄乳，肌底水润','底妆：BB霜或气垫，轻薄覆盖','重点：修容轮廓+高光，三分钟出门','唇+腮红可二合一，简化步骤']
+  },
+  natural:{
+    name:'自然日系妆',en:'Natural Everyday',tag:'清新提亮',
+    desc:'追求"素颜感"而非真正的素颜——看起来状态很好，而不是明显在化妆。妆容目标是让人觉得你今天气色特别好。',
+    core:['保湿底妆（薄遮瑕）','棕色系眼影','自然染眉膏','膏状腮红（苹果肌）','水润唇妆'],
+    steps:['底妆薄透，只遮盖必要瑕疵','眼影：大地棕双色渐变，自然晕染','睫毛：刷根根分明感，不要太夸张','唇色：接近自己唇色的深一号']
+  },
+  romantic:{
+    name:'精致女人妆',en:'Romantic Elegant',tag:'细腻有质感',
+    desc:'精心打磨的精致感，不过度但绝对有质感。适合你希望被人记住的场合——约会、晚宴、重要的见面。',
+    core:['高遮瑕哑光粉底','修容盘（阴影+高光）','烟熏或渐变眼影','浓密型睫毛膏','深红或玫红唇膏'],
+    steps:['底妆：中高遮瑕，哑光或缎面感','轮廓：修容打出颧骨和下颌线','眼妆：三色渐变，外眼角加深','唇妆：唇线笔先描边，再填色']
+  },
+  editorial:{
+    name:'时尚大片妆',en:'Editorial Fashion',tag:'前卫有力量',
+    desc:'不拘泥于流行趋势，而是自己就是潮流。强调个性和实验精神，每次妆容都是一次创作。',
+    core:['高遮瑕粉底+完美定妆','戏剧性眼妆（眼影盘）','眼线（液体+眼影叠加）','个性唇色（黑棕/深紫/鲜红）','高光打在意想不到的地方'],
+    steps:['底妆要无可挑剔，才能撑起夸张眼妆','眼妆是绝对主角：颜色大胆，界限清晰','唇妆选一个话题色——要么清透，要么极深','全妆最后检查：一个重点，一个惊喜']
+  }
+};
+
+const EYE_MAP = {
+  almond:{name:'杏仁眼',tips:['眼影可自然晕染至外眼角后扬，强调眼窝深度','内眼线+下眼线外1/3营造精致眼形','睫毛膏重点在中段，展现饱满感']},
+  upturned:{name:'上扬眼',tips:['下眼睑强调内眼角眼线，平衡上扬效果','眼影向内侧延伸晕染，柔化上扬感','避免加重外眼角的深色，会使眼型过于凌厉']},
+  downturned:{name:'下垂眼',tips:['上眼线在外眼角处微微上扬翘起','眼影重心放在外眼角上方位置','下眼线仅轻扫外1/3，避免加重下垂感']},
+  round:{name:'圆形眼',tips:['拉长外眼角眼线，制造杏仁形感','眼影向外延伸晕染，拉长眼形','避免全下眼线，会使眼睛看起来更圆']}
+};
+
+const LID_MAP = {
+  double:{name:'双眼皮',tips:['眼影晕染空间充足，可做3-4色渐变','清晰眼线完全可见，可尝试各种眼线造型','睫毛可以相对夸张，不会被遮住']},
+  inner:{name:'内双',tips:['用深色眼影打底让褶皱更明显、眼窝更深','眼线从睫毛根部开始，要够粗才能看见','液体眼线+眼影叠加，提升持妆和层次感']},
+  single:{name:'单眼皮',tips:['眼影颜色要饱和深浓，浅色完全不显','眼线是关键：配合卧蚕+下眼线，展现魅力','可尝试双眼皮贴打造褶皱，扩大可用眼妆空间']},
+  hooded:{name:'下垂眼皮',tips:['眼影画在睁眼后仍然可见的区域','眼线不宜细，细眼线会被眼皮遮住消失','眼影重心向上延伸，在视觉上提升眼皮位置']}
+};
+
+const LIP_MAP = {
+  heart:{name:'心形唇',tips:['唇峰天然立体，无需重描，用遮瑕修整即可','深色唇妆效果极佳，充分展示唇峰线条','丰盈唇色直接填涂，天然唇形就是最好的画布']},
+  full:{name:'丰满唇',tips:['各类唇色均极为适合，是最百搭的唇形','哑光/丝绒质地最能体现饱满立体感','深色唇妆可展示出令人羡慕的唇部体积感']},
+  wide:{name:'宽唇',tips:['唇线内描，视觉上收窄嘴宽','颜色集中在唇中间，向嘴角方向渐淡','避免夸张的唇线向外扩，或横向宽腮红配合']},
+  thin:{name:'薄唇',tips:['唇线可略超原唇线1mm，增加饱满视觉感','浅色或亮色唇妆视觉放大嘴唇','唇中央叠加唇彩/高光，打造立体丰满感']}
+};
+
+const BROW_MAP = {
+  straight:{name:'平直眉',tips:['平眉本身极具现代感，轻描上缘加强清晰即可','眉尾微微向上扫几根，避免完全下垂显老气','染眉膏统一眉色，增加整洁感']},
+  arched:{name:'自然弓眉',tips:['顺着自然眉峰描画，不需要刻意重塑','用眉粉从眉头向眉峰叠加，越靠近眉峰越深','眉笔填充稀疏处，保持毛流感的自然质感']},
+  sparse:{name:'稀疏眉',tips:['眉笔一根根仿真描画毛流，"根根分明"最自然','眉粉+眉笔双重叠加填充空白区域','染眉膏最后固定整理，延长持妆']},
+  thick:{name:'浓密眉',tips:['修剪多余杂毛，保留自然浓度，不刻意修细','轻扫眉粉统一色泽，避免深浅不均','蜡质染眉膏整理眉形，增加精致感']}
+};
+
+const NOSE_MAP = {
+  high:{name:'高挺鼻',tips:['天然立体，高光可以省略或极轻','如要精致：鼻梁修容轻扫两侧即可','全妆重心放在眼妆，不要强调鼻子']},
+  flat:{name:'低鼻梁',tips:['鼻梁中央画一条细而精准的高光线（不超过2mm）','鼻侧淡扫阴影，增加立体深度感','避免过宽的高光，反而会显宽显塌']},
+  wide:{name:'宽鼻翼',tips:['鼻翼两侧轻扫深阴影，视觉上收窄鼻翼','鼻梁高光只打在上半段，避免延伸至鼻尖','下巴轻点高光，与鼻梁形成轮廓平衡']},
+  medium:{name:'适中鼻',tips:['保持现状即可，可视整体妆容调整','轻点高光在鼻梁中段，增加通透感','根据脸型整体修容方案来决定阴影深浅']}
+};
+
+// ══════════════════════════════
+//   QUIZ STATE
+// ══════════════════════════════
+let current = 0;
+let answers = {};
+let isNavigating = false;
+let pendingReturnToLast = false;
+const TOTAL = QUESTIONS.length;
+
+function startQuiz(){
+  current=0; answers={}; isNavigating=false; pendingReturnToLast=false;
+  showScreen('quiz-screen');
+  renderQ(current, 'none');
+}
+
+function renderQ(i, dir){
+  const q = QUESTIONS[i];
+  const card = document.getElementById('q-card');
+
+  if(dir==='forward'){ card.classList.add('out-l'); }
+  else if(dir==='back'){ card.classList.add('out-r'); }
+
+  const doRender = () => {
+    card.classList.remove('out-l','out-r','in-r','in-l');
+
+    document.getElementById('q-cat').textContent = q.cat;
+    document.getElementById('q-cur').textContent = i+1;
+    document.getElementById('q-total').textContent = TOTAL;
+    document.getElementById('progress-bar').style.width = ((i/TOTAL)*100)+'%';
+    document.getElementById('q-num-tag').textContent = 'Question '+String(i+1).padStart(2,'0');
+    document.getElementById('q-text').textContent = q.text;
+
+    const hint = document.getElementById('q-hint');
+    if(q.hint){ hint.textContent = '💡 '+q.hint; hint.style.display='block'; }
+    else hint.style.display='none';
+
+    const letters = ['A','B','C','D'];
+    document.getElementById('opts-grid').innerHTML = q.opts.map((o,j)=>`
+      <button class="opt${answers[i]===j?' sel':''}" onclick="selectOpt(${j})">
+        <span class="opt-letter">${letters[j]}</span>
+        <span class="opt-text">${o.t}</span>
+      </button>
+    `).join('');
+
+    updateNavButtons();
+
+    if(dir==='forward'){ card.classList.add('in-r'); }
+    else if(dir==='back'){ card.classList.add('in-l'); }
+    setTimeout(()=>{ card.classList.remove('in-r','in-l'); isNavigating=false; }, 320);
+  };
+
+  if(dir==='none'){
+    card.classList.remove('out-l','out-r','in-r','in-l');
+    doRender();
+    isNavigating=false;
+  } else {
+    setTimeout(doRender, 260);
+  }
+}
+
+function updateNavButtons(){
+  document.getElementById('btn-prev').disabled = current===0;
+  document.getElementById('btn-next').textContent = current===TOTAL-1 ? '查看我的结果 →' : '下一题 →';
+}
+
+function selectOpt(j){
+  answers[current]=j;
+  document.querySelectorAll('.opt').forEach((el,k)=>{
+    el.classList.toggle('sel', k===j);
+  });
+  updateNavButtons();
+
+  if(isNavigating) return;
+  isNavigating=true;
+
+  setTimeout(()=>{
+    if(pendingReturnToLast){
+      pendingReturnToLast=false;
+      const remaining=[];
+      for(let i=0;i<TOTAL;i++){
+        if(answers[i]===undefined && i!==current) remaining.push(i);
+      }
+      if(remaining.length>0){
+        isNavigating=false;
+        showUnansweredModal(remaining);
+        return;
+      } else {
+        current=TOTAL-1;
+        renderQ(current,'forward');
+        window.scrollTo({top:0,behavior:'smooth'});
+        return;
+      }
+    }
+
+    const unanswered=[];
+    for(let i=0;i<TOTAL;i++){
+      if(answers[i]===undefined && i!==current) unanswered.push(i);
+    }
+    const isLast = current===TOTAL-1;
+
+    if(!isLast){
+      current++;
+      renderQ(current,'forward');
+      window.scrollTo({top:0,behavior:'smooth'});
+    } else if(unanswered.length>0){
+      isNavigating=false;
+      showUnansweredModal(unanswered);
+    } else {
+      isNavigating=false;
+    }
+  }, 420);
+}
+
+function navigate(dir){
+  if(isNavigating) return;
+  const newIdx=current+dir;
+  if(newIdx<0||newIdx>=TOTAL) return;
+  isNavigating=true;
+  current=newIdx;
+  renderQ(current, dir===1?'forward':'back');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function nextOrSubmit(){
+  if(current<TOTAL-1){ navigate(1); }
+  else { trySubmit(); }
+}
+
+// ── MODAL ──
+
+function showUnansweredModal(indices){
+  document.getElementById('modal-subtitle').textContent =
+    `还有 ${indices.length} 道题目尚未作答，点击题号可直接跳转：`;
+  document.getElementById('modal-grid').innerHTML = indices.map(i=>
+    `<button class="unanswered-btn" onclick="jumpToAndReturn(${i})">第 ${i+1} 题</button>`
+  ).join('');
+  document.getElementById('modal').classList.add('open');
+}
+
+function trySubmit(){
+  const missing=[];
+  for(let i=0;i<TOTAL;i++){ if(answers[i]===undefined) missing.push(i); }
+  if(missing.length>0){ showUnansweredModal(missing); return; }
+  calculate();
+}
+
+function jumpToAndReturn(i){
+  closeModal();
+  isNavigating=false;
+  pendingReturnToLast=true;
+  current=i;
+  renderQ(i,'none');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+
+// ══════════════════════════════
+//   CALCULATE
+// ══════════════════════════════
+function calculate(){
+  showScreen('calc-screen');
+  const msgs=[
+    '正在解析脸型轮廓数据…',
+    '比对肤色底调特征…',
+    '分析五官立体结构…',
+    '生成专属彩妆方案…'
+  ];
+  let mi=0;
+  const el=document.getElementById('calc-text');
+  const iv=setInterval(()=>{
+    mi=(mi+1)%msgs.length;
+    el.style.opacity=0;
+    setTimeout(()=>{ el.textContent=msgs[mi]; el.style.opacity=1; },280);
+  },600);
+
+  setTimeout(()=>{
+    clearInterval(iv);
+
+    // Tally
+    const face={oval:0,round:0,square:0,heart:0,diamond:0,oblong:0};
+    const tone={warm:0,cool:0,neutral:0};
+    const skin={dry:0,oily:0,combination:0,normal:0};
+    const style={minimal:0,natural:0,romantic:0,editorial:0};
+    const feat={};
+
+    QUESTIONS.forEach((q,i)=>{
+      const a=answers[i]; if(a===undefined)return;
+      const v=q.opts[a].v;
+      if(q.dim==='face' && face[v]!==undefined) face[v]++;
+      else if(q.dim==='undertone' && tone[v]!==undefined) tone[v]++;
+      else if(q.dim==='skin' && skin[v]!==undefined) skin[v]++;
+      else if(q.dim==='style' && style[v]!==undefined) style[v]++;
+      else feat[q.dim]=v;
+    });
+
+    const faceShape=argmax(face);
+    const undertone=argmax(tone);
+    const skinType=argmax(skin);
+    const styleType=argmax(style);
+
+    showResult({faceShape,undertone,skinType,styleType,feat});
+  }, 2600);
+}
+
+function argmax(obj){
+  return Object.keys(obj).reduce((a,b)=>obj[a]>=obj[b]?a:b);
+}
+
+// ══════════════════════════════
+//   SHOW RESULT
+// ══════════════════════════════
+function showResult({faceShape,undertone,skinType,styleType,feat}){
+  const fd=FACE_DATA[faceShape];
+  const ud=UNDERTONE_DATA[undertone];
+  const sd=SKIN_DATA[skinType];
+  const st=STYLE_DATA[styleType];
+  const eyeD=EYE_MAP[feat.eye]||EYE_MAP.almond;
+  const lidD=LID_MAP[feat.lid]||LID_MAP.double;
+  const lipD=LIP_MAP[feat.lip]||LIP_MAP.full;
+  const browD=BROW_MAP[feat.brow]||BROW_MAP.arched;
+  const noseD=NOSE_MAP[feat.nose]||NOSE_MAP.medium;
+
+  // Header
+  document.getElementById('r-name').innerHTML=`<em>${fd.name}</em> · ${ud.tag} · ${st.name}`;
+  document.getElementById('r-en').textContent=`${fd.en} · ${ud.en} · ${st.en}`;
+  document.getElementById('r-summary').textContent=
+    `你的面部轮廓属于${fd.name}，肌底呈${ud.name}，肤质为${sd.name}。结合你的妆容风格偏好，我们为你生成了一份从轮廓到五官的全方位专属彩妆方案。`;
+
+  // Main sections
+  document.getElementById('r-main-sections').innerHTML=`
+    <div class="r-section">
+      <div class="sec-eyebrow">FACE SHAPE · 脸型轮廓分析</div>
+      <div class="sec-title">${fd.name}</div>
+      <div class="sec-sub">${fd.en} — ${fd.tag}</div>
+      <div class="sec-desc">${fd.desc}</div>
+      <div class="tips-label">修容 · 高光 · 腮红定制方案</div>
+      <ul class="tips-list">${fd.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+    </div>
+
+    <div class="r-section">
+      <div class="sec-eyebrow">SKIN PROFILE · 肤色底调诊断</div>
+      <div class="sec-title">${ud.name}</div>
+      <div class="sec-sub">${ud.en} — ${ud.tag}</div>
+      <div class="sec-desc">${ud.desc}</div>
+      <div class="tips-label">色彩选配方案</div>
+      <ul class="tips-list">
+        <li><strong>粉底色号</strong>　${ud.foundation}</li>
+        <li><strong>唇色推荐</strong>　${ud.lip}</li>
+        <li><strong>眼影方向</strong>　${ud.eye}</li>
+        <li><strong>腮红选择</strong>　${ud.blush}</li>
+        <li><strong>需要规避</strong>　${ud.avoid}</li>
+      </ul>
+      <div class="tips-label">你的专属色调盘</div>
+      <div class="palette-row">
+        ${ud.palette.map((c,i)=>`
+          <div class="palette-chip">
+            <div class="palette-dot" style="background:${c}"></div>
+            <span>${['主调色','辅调色','唇妆色','眼影色','腮红色'][i]}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  // Two col
+  document.getElementById('r-two-col').innerHTML=`
+    <div class="r-section">
+      <div class="sec-eyebrow">SKIN TYPE · 肌肤类型</div>
+      <div class="sec-title">${sd.name}</div>
+      <div class="sec-sub">${sd.en} — ${sd.tag}</div>
+      <div class="tips-label">底妆选择方案</div>
+      <ul class="tips-list">
+        <li><strong>粉底质地</strong>　${sd.foundation}</li>
+        <li><strong>妆感方向</strong>　${sd.finish}</li>
+        <li><strong>妆前底乳</strong>　${sd.primer}</li>
+        <li><strong>定妆方式</strong>　${sd.setting}</li>
+      </ul>
+      <div class="tips-label">护理与技巧</div>
+      <ul class="tips-list">${sd.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+    </div>
+
+    <div class="r-section">
+      <div class="sec-eyebrow">MAKEUP STYLE · 妆容风格定向</div>
+      <div class="sec-title">${st.name}</div>
+      <div class="sec-sub">${st.en} — ${st.tag}</div>
+      <div class="sec-desc">${st.desc}</div>
+      <div class="tips-label">核心单品清单</div>
+      <ul class="tips-list">${st.core.map(c=>`<li>${c}</li>`).join('')}</ul>
+      <div class="tips-label">步骤要点</div>
+      <ul class="tips-list">${st.steps.map(s=>`<li>${s}</li>`).join('')}</ul>
+    </div>
+  `;
+
+  // Feature cards
+  document.getElementById('r-feat-grid').innerHTML=`
+    <div class="feat-card">
+      <div class="feat-cat">EYE SHAPE · 眼形</div>
+      <div class="feat-title">${eyeD.name}</div>
+      <ul class="feat-tips">${eyeD.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+    </div>
+    <div class="feat-card">
+      <div class="feat-cat">EYELID · 眼皮</div>
+      <div class="feat-title">${lidD.name}</div>
+      <ul class="feat-tips">${lidD.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+    </div>
+    <div class="feat-card">
+      <div class="feat-cat">LIP SHAPE · 唇形</div>
+      <div class="feat-title">${lipD.name}</div>
+      <ul class="feat-tips">${lipD.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+    </div>
+    <div class="feat-card">
+      <div class="feat-cat">BROWS · 眉形</div>
+      <div class="feat-title">${browD.name}</div>
+      <ul class="feat-tips">${browD.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+    </div>
+    <div class="feat-card">
+      <div class="feat-cat">NOSE · 鼻形</div>
+      <div class="feat-title">${noseD.name}</div>
+      <ul class="feat-tips">${noseD.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+    </div>
+    <div class="feat-card" style="border-color:rgba(201,130,138,.25);">
+      <div class="feat-cat">FOUNDATION DEPTH · 粉底深浅</div>
+      <div class="feat-title">${{fair:'极浅肤色',light:'浅肤色',medium:'中等肤色',deep:'深肤色'}[feat.depth||'medium']}</div>
+      <ul class="feat-tips">
+        <li>${{fair:'推荐色号范围：01 / 1N / 11 / NC10-15',light:'推荐色号范围：02 / 1.5 / 21 / NC20-25',medium:'推荐色号范围：03 / 3W / 23 / NC30-35',deep:'推荐色号范围：04 / 4W / 33 / NC40以上'}[feat.depth||'medium']}</li>
+        <li>试色位置：下颌线与颈部衔接处，非手背</li>
+        <li>与${ud.tag}搭配，优先选${undertone==='warm'?'Y/W系暖调号':undertone==='cool'?'N/C系冷调号':'N系中性号'}</li>
+      </ul>
+    </div>
+  `;
+
+  // Products summary
+  const depthKey=feat.depth||'medium';
+  document.getElementById('r-products').innerHTML=`
+    <div class="prod-title">你的专属彩妆方案总览</div>
+    <div class="prod-grid">
+      <div class="prod-item">
+        <div class="prod-cat">FOUNDATION · 粉底液</div>
+        <div class="prod-name">质地：${sd.foundation.split('：')[1]||sd.foundation}</div>
+        <div class="prod-text">${sd.finish} · ${sd.primer}</div>
+      </div>
+      <div class="prod-item">
+        <div class="prod-cat">COLOR · 色系方向</div>
+        <div class="prod-name">唇色：${ud.lip.split('：')[1]||ud.lip}</div>
+        <div class="prod-text">眼影：${ud.eye.split('：')[1]||ud.eye}</div>
+      </div>
+      <div class="prod-item">
+        <div class="prod-cat">CONTOUR · 修容重点</div>
+        <div class="prod-name">${fd.name}方案</div>
+        <div class="prod-text">${fd.tips[0]}</div>
+      </div>
+      <div class="prod-item">
+        <div class="prod-cat">STYLE · 妆容定位</div>
+        <div class="prod-name">${st.name}</div>
+        <div class="prod-text">${st.core[0]} · ${st.core[1]}</div>
+      </div>
+    </div>
+  `;
+
+  showScreen('result-screen');
+}
+
+function restartQuiz(){ current=0; answers={}; showScreen('intro-screen'); }
+
+// ── UTILS
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>{
+    s.classList.remove('active');
+    s.classList.add('hidden');
+  });
+  const s=document.getElementById(id);
+  s.classList.remove('hidden');
+  setTimeout(()=>s.classList.add('active'),16);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+window.addEventListener('load',()=>{
+  const ld=document.getElementById('loading');
+  setTimeout(()=>{
+    ld.classList.add('fade-out');
+    setTimeout(()=>{
+      ld.style.display='none';
+      showScreen('intro-screen');
+    },900);
+  },1400);
+});
+</script>
+</body>
+</html>
